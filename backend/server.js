@@ -1,3 +1,4 @@
+
 require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
@@ -6,7 +7,6 @@ const bcrypt = require('bcryptjs');
 const db = require('./config/db');
 
 const app = express();
-const cors = require('cors');
 
 app.use(cors({
   origin: [
@@ -16,7 +16,9 @@ app.use(cors({
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization']
 }));
+
 app.use(express.json());
+
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
 app.use('/api/auth', require('./routes/auth'));
@@ -40,9 +42,14 @@ async function seedAdmin() {
     console.error('Admin update failed:', e);
   }
 }
+
 app.get('/', (req, res) => {
   res.send('MovieMartket Backend is Running!');
 });
 
 const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => { console.log(`🚀 Server on http://localhost:${PORT}`); seedAdmin(); });
+
+app.listen(PORT, () => {
+  console.log(`🚀 Server on port ${PORT}`);
+  seedAdmin();
+});
