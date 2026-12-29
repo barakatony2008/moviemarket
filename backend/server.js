@@ -6,12 +6,15 @@ const bcrypt = require('bcryptjs');
 const db = require('./config/db');
 
 const app = express();
+const cors = require('cors');
+
 app.use(cors({
   origin: [
     'http://localhost:3000',
-    'https://moviemarket-qlw2.onrender.com'
+    'https://moviemarket-frontend.onrender.com'
   ],
-  credentials: true
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization']
 }));
 app.use(express.json());
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
