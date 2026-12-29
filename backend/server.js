@@ -25,6 +25,9 @@ async function seedAdmin() {
     }
   } catch (e) { console.error(e); }
 }
+app.get('/', (req, res) => {
+  res.send('MovieMartket Backend is Running!');
+});
 
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => { console.log(`🚀 Server on http://localhost:${PORT}`); seedAdmin(); });
