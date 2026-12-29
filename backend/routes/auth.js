@@ -1,4 +1,11 @@
 
+const router = require('express').Router();
+const bcrypt = require('bcryptjs');
+const jwt = require('jsonwebtoken');
+const db = require('../config/db');
+
+const SECRET = process.env.JWT_SECRET || 'moviemarket_secret_key_2024';
+
 router.post('/login', async (req, res) => {
   const { username, password } = req.body;
 
@@ -8,7 +15,6 @@ router.post('/login', async (req, res) => {
       [username]
     );
 
-    // DEBUG 1: Check whether username exists
     console.log('Username found:', rows.length > 0);
 
     if (!rows.length) {
@@ -17,7 +23,6 @@ router.post('/login', async (req, res) => {
       });
     }
 
-    // DEBUG 2: Check password hash length
     console.log('Hash length:', rows[0].password.length);
 
     const ok = await bcrypt.compare(
@@ -25,7 +30,6 @@ router.post('/login', async (req, res) => {
       rows[0].password
     );
 
-    // DEBUG 3: Check password comparison
     console.log('Password matches:', ok);
 
     if (!ok) {
@@ -44,7 +48,7 @@ router.post('/login', async (req, res) => {
       { expiresIn: '7d' }
     );
 
-    res.json({
+    return res.json({
       token,
       user: {
         id: rows[0].id,
@@ -55,7 +59,7 @@ router.post('/login', async (req, res) => {
 
   } catch (e) {
     console.error('Login error:', e);
-    res.status(500).json({
+    return res.status(500).json({
       message: 'Login server error'
     });
   }
