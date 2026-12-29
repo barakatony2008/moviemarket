@@ -30,19 +30,19 @@ async function seedAdmin() {
   try {
     const h = await bcrypt.hash('admin123', 10);
 
-    await db.query(
+    const [result] = await db.query(
       `UPDATE users
        SET password = ?, role = 'admin'
        WHERE username = 'admin'`,
       [h]
     );
 
-    console.log('✅ Admin password updated successfully');
+    console.log('Admin password reset. Rows updated:', result.affectedRows);
+
   } catch (e) {
     console.error('Admin update failed:', e);
   }
 }
-
 app.get('/', (req, res) => {
   res.send('MovieMartket Backend is Running!');
 });
