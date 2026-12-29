@@ -9,10 +9,30 @@ const SECRET = process.env.JWT_SECRET || 'moviemarket_secret_key_2024';
 router.post('/login', async (req, res) => {
   const { username, password } = req.body;
 
+  // Check what the frontend sends (never log the actual password)
+  console.log('Login username:', username);
+  console.log('Password received:', typeof password === 'string');
+  console.log(
+    'Password length:',
+    typeof password === 'string' ? password.length : 0
+  );
+
   try {
+    // Validate input
+    if (
+      typeof username !== 'string' ||
+      typeof password !== 'string' ||
+      !username.trim() ||
+      !password
+    ) {
+      return res.status(400).json({
+        message: 'Username and password are required'
+      });
+    }
+
     const [rows] = await db.query(
       'SELECT * FROM users WHERE username = ?',
-      [username]
+      [username.trim()]
     );
 
     console.log('Username found:', rows.length > 0);
@@ -59,6 +79,7 @@ router.post('/login', async (req, res) => {
 
   } catch (e) {
     console.error('Login error:', e);
+
     return res.status(500).json({
       message: 'Login server error'
     });
