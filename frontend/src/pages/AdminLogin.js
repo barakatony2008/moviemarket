@@ -15,9 +15,9 @@ export default function AdminLogin() {
 
     try {
       const r = await API.post('/auth/login', {
-        username,
-        password
-      });
+  username: username.trim(),
+  password: password
+});
 
       localStorage.setItem('token', r.data.token);
 
@@ -51,24 +51,28 @@ export default function AdminLogin() {
               <label className="form-label">Username</label>
 
               <input
-                type="text"
-                className="form-control"
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
-                required
-              />
+  type="text"
+  name="admin-login-username"
+  autoComplete="off"
+  value={username}
+  onChange={(e) => setUsername(e.target.value)}
+  placeholder="Username"
+  required
+/>
             </div>
 
             <div className="mb-3">
               <label className="form-label">Password</label>
 
               <input
-                type="password"
-                className="form-control"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                required
-              />
+  type="password"
+  name="admin-login-password"
+  autoComplete="new-password"
+  value={password}
+  onChange={(e) => setPassword(e.target.value)}
+  placeholder="Enter password"
+  required
+/>
             </div>
 
             <button type="submit" className="btn btn-primary w-100">
